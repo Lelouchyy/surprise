@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="confetti-container" id="confetti"></div>
+
+<div class="card">
+  <h1>Happy Birthday! 💜</h1>
+
+  <div class="content-row">
+
+    <!-- LEFT: camera -->
+    <div class="cam-wrapper">
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="canvas" style="display:none"></canvas>
+      <div class="cam-overlay"></div>
+      <div class="cam-placeholder" id="cam-placeholder">
+        <div class="icon">📸</div>
+        <div>TAP TO START</div>
+        <div>YOUR CAMERA</div>
+        <button id="start-btn">▶ GO!</button>
+      </div>
+      <div class="hand-indicator" id="hand-indicator">✋ hand detected</div>
+    </div>
+
+    <!-- RIGHT: cake -->
+    <div class="cake-area" id="cake-area">
+      <div class="cake-spacer"></div>
+      <div class="candles">
+        <div class="candle"><div class="flame" id="f1"></div></div>
+        <div class="candle"><div class="flame" id="f2"></div></div>
+        <div class="candle"><div class="flame" id="f3"></div></div>
+      </div>
+      <div class="pixel-cake">
+        <span class="tier tier-top"></span>
+        <span class="tier tier-mid"></span>
+        <span class="tier tier-bottom"></span>
+        <div class="plate"></div>
+      </div>
+      <div class="cake-floor"></div>
+    </div>
+
+  </div><!-- /content-row -->
+
+  <p class="status" id="status">
+    Use your hands to light the cake,<br>
+    then <em>blow</em> to blow out the candles! 😉
+  </p>
+</div>
+
+
+
+<script>
+    function goNext() {
+      document.getElementById('content').src = 'next.html';
+    }
+  </script>
+<!-- MediaPipe: Hands model + Camera utility (must load BEFORE script.js) -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
